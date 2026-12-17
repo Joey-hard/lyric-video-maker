@@ -33,6 +33,17 @@ Footsteps on the platform
 
 All parsers accept one to three fractional digits, expand repeated time tags, apply a global `[offset:+100]` in milliseconds and clamp negative starts to zero. An additional positive shift delays the lyrics. Metadata, blank lyrics and untimed lines are ignored. This is a line-level format. Word-level karaoke tags are not interpreted.
 
+| Language | Package or documentation | Use it for |
+| --- | --- | --- |
+| TypeScript | [JSR](https://jsr.io/@lyricvideomaker/lrc) | Browser and server-side subtitle export |
+| PHP | [Packagist](https://packagist.org/packages/lyricvideomaker/lrc) | Generate SRT or WebVTT for a player |
+| Go | [Go reference](https://pkg.go.dev/github.com/Joey-hard/lyric-video-maker) | Read timestamps and export SRT |
+| Swift | [Swift Package Index](https://swiftpackageindex.com/Joey-hard/lyric-video-maker) | Parse lyrics for Apple platforms |
+| Lua | [LuaRocks](https://luarocks.org/modules/joey-hard/lyric-captions) | Find the line playing now |
+| Java | [Build and install](#java-8) | Parse a timeline on the JVM |
+| Rust | [API reference](https://docs.rs/lyric-captions/latest/lyric_captions/) | Look up the current line without copying text |
+| Ruby | [RubyGems](https://rubygems.org/gems/lyric-captions) | Generate WebVTT in a Ruby script |
+
 ### TypeScript and JavaScript
 
 Install with `npx jsr add @lyricvideomaker/lrc` or import the browser module from `./captions.js`.
@@ -88,7 +99,9 @@ if cue then print(cue.text) end
 
 ### Java 8+
 
-Build with `mvn package` and add the JAR in `target/` to your classpath.
+Run `mvn package` to build the library and its API reference. Use the plain JAR in `target/` for your classpath. Extract the separate `-javadoc.jar` and open `index.html` for offline documentation.
+
+For Gradle, add `maven { url "https://jitpack.io" }` to your repositories and use `implementation "com.github.Joey-hard:lyric-video-maker:v1.0.1"` in your dependencies.
 
 ```java
 import app.lyricvideomaker.Lrc;
@@ -96,6 +109,10 @@ import app.lyricvideomaker.Lrc;
 // Inside your method:
 long start = Lrc.parse("[00:02]Hello", -100).get(0).startMs;
 ```
+
+### Rust and Ruby
+
+These companion packages ship separately. For Rust, run `cargo add lyric-captions` and use `lyric_captions::Timeline::parse(text, 0).at(1500)` to read the line at 1.5 seconds. For Ruby, run `gem install lyric-captions`, then `require "lyric_captions"` and call `LyricCaptions.webvtt(text)`.
 
 ## Local development
 

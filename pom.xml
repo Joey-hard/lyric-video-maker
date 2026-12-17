@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.github.Joey-hard</groupId>
   <artifactId>lyric-video-maker</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <name>Lyric Captions</name>
   <description>Parse line-synced LRC lyrics into a caption timeline.</description>
   <url>https://lyricvideomaker.app</url>
@@ -19,6 +19,20 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.11.0</version>
         <configuration><includes><include>Lrc.java</include></includes></configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.6.3</version>
+        <configuration>
+          <detectJavaApiLink>false</detectJavaApiLink>
+          <sourceFileIncludes><include>Lrc.java</include></sourceFileIncludes>
+        </configuration>
+        <executions>
+          <execution>
+            <id>attach-javadocs</id>
+            <goals><goal>jar</goal></goals>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
