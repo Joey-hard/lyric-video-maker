@@ -1,0 +1,24 @@
+apiVersion: v1
+entries:
+  lyric-captions:
+  - annotations:
+      artifacthub.io/license: MIT
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-17T18:20:16.117274+08:00"
+    description: Self-host a local LRC lyric editor and subtitle converter on Kubernetes.
+      Files stay in the browser.
+    digest: c99ea26f9020b4069091f4257ba50556c2f56d55cb6f0851af8944876e9ebc32
+    home: https://lyricvideomaker.app/
+    keywords:
+    - subtitles
+    - lrc
+    - webvtt
+    name: lyric-captions
+    sources:
+    - https://github.com/Joey-hard/lyric-video-maker
+    type: application
+    urls:
+    - https://joey-hard.github.io/lyric-video-maker/lyric-captions-1.0.0.tgz
+    version: 1.0.0
+generated: "2026-12-17T18:20:16.11672+08:00"
