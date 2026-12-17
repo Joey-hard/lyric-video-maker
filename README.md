@@ -73,6 +73,19 @@ let lines = TimedLyric.parse("[00:02]Hello", shiftMs: -100)
 print(lines.first?.startMs as Any)
 ```
 
+### Lua 5.1+
+
+Copy `lyric_captions.lua` next to your program, or install with `luarocks install lyric-captions`.
+
+```lua
+local lrc = require("lyric_captions")
+local lines = lrc.parse("[00:02]Hello", -100)
+local cue = lrc.at(lines, 2000)
+if cue then print(cue.text) end
+```
+
+`at` finds the last line that has started using a binary search. It returns nil before the first timestamp.
+
 ### Java 8+
 
 Build with `mvn package` and add the JAR in `target/` to your classpath.
@@ -95,6 +108,8 @@ node -e "const fs=require('node:fs');fs.writeFileSync('captions.js',require('nod
 Run the checks for the language you use:
 
 ```sh
+npm test
+lua check_lyrics.lua
 deno test mod_test.ts
 php test.php
 go test ./...

@@ -1,0 +1,13 @@
+{
+  "name": "lyric-captions",
+  "version": "1.0.0",
+  "description": "Parse line-synced lyrics and create WebVTT and SRT in JavaScript.",
+  "homepage": "https://lyricvideomaker.app/",
+  "repository": "github:Joey-hard/lyric-video-maker",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./captions.js",
+  "files": ["captions.js"],
+  "scripts": { "start": "vite", "build": "vite build", "test": "node --test captions.test.js" },
+  "devDependencies": { "vite": "^7.3.0" }
+}

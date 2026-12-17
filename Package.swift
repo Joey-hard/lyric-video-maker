@@ -9,7 +9,8 @@ let package = Package(
                 exclude: ["TimedLyricsTests.swift", "Lyrics.php", "test.php", "composer.json",
                           "lrc.go", "lrc_test.go", "go.mod", "index.html", "captions.js",
                           "jsr.json", "mod.ts", "mod_test.ts", "pom.xml", "Lrc.java",
-                          "README.md", "LICENSE"],
+                          "lyric_captions.lua", "check_lyrics.lua", "captions.test.js",
+                          "package.json", "README.md", "LICENSE"],
                 sources: ["TimedLyrics.swift"])
     ]
 )
