@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LRC to SRT and WebVTT | LyricVideoMaker</title>
+<meta name="description" content="Preview line-synced lyrics, adjust timestamps and download subtitles. Works locally in your browser.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:3vw 5vw;background:#10151e;color:#f2f5ff;font:16px/1.5 system-ui,sans-serif}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #384453;padding-bottom:20px}a{color:#9ce8d4;text-underline-offset:4px}header a:first-child{text-decoration:none;font-size:19px;font-weight:700}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;letter-spacing:-.04em;margin:46px 0 12px}p,footer,output{color:#bbc8dc}main{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:36px 0}section{min-width:0}textarea,input,select,button{border:1px solid #455065;border-radius:8px;background:#192130;color:inherit;font:inherit;padding:9px 12px}textarea{font:15px/1.75 ui-monospace,monospace;width:100%;padding:16px;height:300px;resize:vertical;margin:12px 0;tab-size:2}button{cursor:pointer}#download{background:#a3f3d9;color:#071c20;font-weight:700;border:none}button:disabled{opacity:.55;cursor:default}input{width:112px}footer{padding:20px 0;border-top:1px solid #384453}button:hover{filter:brightness(1.12)}@media(max-width:700px){main{grid-template-columns:1fr}textarea{height:220px}header{margin-top:15px}}
+</style>
+<header><a href="https://lyricvideomaker.app/">LyricVideoMaker</a><a href="https://lyricvideomaker.app/lrc-generator">Create an LRC file ↗</a></header>
+<h1>Turn timed lyrics into subtitles</h1>
+<p>Open an LRC file or paste your lines. Your lyrics stay in this browser.</p>
+<main>
+<section>
+<div class="row"><label for="lyrics">Timed lyrics</label><button id="open">Open .lrc</button><input id="file" type="file" accept=".lrc,.txt" hidden></div>
+<textarea id="lyrics" spellcheck="false">[00:01.20]Footsteps on the platform
+[00:04.80]The last train pulls away
+[00:08.10]I wave until the lights fade</textarea>
+<div class="row"><label for="shift">Shift timing (ms)</label><input type="number" id="shift" step="1" value="0"></div>
+<p>Use −500 to show each line half a second earlier.</p>
+</section>
+<section>
+<div class="row"><label for="preview">Subtitle preview</label><select aria-label="Format" id="format"><option value="srt">SRT</option><option value="vtt">WebVTT</option></select></div>
+<textarea readonly id="preview" spellcheck="false"></textarea>
+<div class="row"><output id="count"></output><button id="download">Download SRT</button></div>
+</section>
+</main>
+<footer><a href="https://github.com/Joey-hard/lyric-video-maker">Source &amp; examples</a><a href="https://lyricvideomaker.app/">Make a lyric video ↗</a></footer>
+<script type="module">
+import { parseLrc, subtitles } from './captions.js';
+const byId = id => document.getElementById(id);
+const lyrics = byId('lyrics'), preview = byId('preview'), format = byId('format');
+const shift = byId('shift'), file = byId('file'), download = byId('download');
+let name = 'lyrics';
+function render() {
+  download.disabled = true;
+  preview.value = '';
+  download.textContent = 'Download ' + format.value.toUpperCase();
+  try {
+    const lines = parseLrc(lyrics.value, shift.valueAsNumber);
+    byId('count').value = lines.length ? lines.length + ' timed lines' : 'Add a timestamp like [00:01.20]';
+    if (!lines.length) return;
+    preview.value = subtitles(lines, format.value);
+    download.disabled = false;
+  } catch { byId('count').value = 'Check timing values'; }
+}
+for (const input of [lyrics, shift, format]) input.addEventListener('input', render);
+byId('open').onclick = () => file.click();
+file.onchange = async () => {
+  const song = file.files[0];
+  if (!song) return;
+  if (song.size > 2000000) { byId('count').value = 'Choose a file under 2 MB'; return; }
+  name = song.name.replace(/\.[^.]+$/, '');
+  lyrics.value = await song.text();
+  render();
+};
+download.onclick = () => {
+  const link = document.createElement('a');
+  link.download = name + '.' + format.value;
+  link.href = URL.createObjectURL(new Blob([preview.value], {type:'text/plain;charset=utf-8'}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+render();
+</script>
+</html>

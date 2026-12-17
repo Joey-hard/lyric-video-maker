@@ -1,0 +1,11 @@
+{
+  "name": "lyricvideomaker/lrc",
+  "description": "Read line-synced LRC files and generate SRT or WebVTT captions with millisecond offsets.",
+  "homepage": "https://lyricvideomaker.app",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["lrc", "subtitles", "srt", "webvtt"],
+  "require": { "php": ">=8.0" },
+  "autoload": { "classmap": ["Lyrics.php"] },
+  "archive": { "exclude": ["/*.go", "/go.mod", "/*.swift", "/*.ts", "/*.html", "/jsr.json", "/test.php"] }
+}
